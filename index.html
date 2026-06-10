@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>小涵 · 陪伴</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌸</text></svg>">
+<style>
+/* ===== CSS Variables ===== */
+:root {
+  --bg: #f7f4ed;
+  --panel: rgba(255,255,255,0.82);
+  --panel-strong: #fffdf9;
+  --ink: #2f2a24;
+  --muted: #6f675f;
+  --muted-light: #9c948b;
+  --line: rgba(90, 78, 64, 0.14);
+  --accent: #d97757;
+  --accent-soft: #f3e4db;
+  --accent-dark: #c05a3a;
+  --success: #2f8f63;
+  --success-soft: #e5f5ed;
+  --shadow: 0 18px 50px rgba(68, 53, 35, 0.08);
+  --shadow-sm: 0 4px 16px rgba(68, 53, 35, 0.06);
+  --brand: #13110e;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --radius-xs: 6px;
+  --font: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --max-width: 480px;
+  --header-h: 60px;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ===== Reset & Base ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--bg);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== Background Layers ===== */
+.page-particles {
+  position: fixed; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 0; opacity: 0.45;
+}
+.page-atmosphere {
+  position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+}
+.page-atmosphere::before {
+  content: ""; position: absolute; inset: 0;
+  background:
+    radial-gradient(circle at 14% 12%, rgba(255, 240, 222, 0.72) 0%, rgba(255, 240, 222, 0) 26%),
+    radial-gradient(circle at 84% 18%, rgba(244, 198, 173, 0.22) 0%, rgba(244, 198, 173, 0) 24%),
+    radial-gradient(circle at 50% 82%, rgba(255, 248, 240, 0.34) 0%, rgba(255, 248, 240, 0) 28%);
+  opacity: 0.95;
+}
+.page-atmosphere::after {
+  content: ""; position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(111,103,95,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(111,103,95,0.025) 1px, transparent 1px);
+  background-size: 40px 40px;
+  mask-image: radial-gradient(circle at 50% 20%, rgba(0,0,0,0.34) 0%, rgba(0,0,0,0.12) 38%, transparent 76%);
+  opacity: 0.85;
+}
+
+/* ===== App Shell ===== */
+.app-shell {
+  position: relative; z-index: 1;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 16px 24px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== Header ===== */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: linear-gradient(180deg, var(--bg) 60%, transparent);
+}
+.brandmark {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--brand);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.3px;
+}
+.brandmark-icon {
+  width: 28px; height: 28px;
+  background: var(--accent);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 16px;
+}
+.brandmark-beta {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--muted);
+  background: var(--panel);
+  padding: 1px 8px;
+  border-radius: 20px;
+  margin-left: 4px;
+  letter-spacing: 0.5px;
+}
+.header-actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.icon-btn {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: var(--panel);
+  color: var(--muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+  font-size: 17px;
+  backdrop-filter: blur(8px);
+  box-shadow: var(--shadow-sm);
+}
+.icon-btn:hover { background: var(--panel-strong); color: var(--ink); }
+.icon-btn:active { transform: scale(0.92); }
+
+/* ===== Hero ===== */
+.hero {
+  text-align: center;
+  padding: 32px 0 24px;
+  position: relative;
+}
+.hero-avatar {
+  width: 88px; height: 88px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-soft), #f5d6c8);
+  margin: 0 auto 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  box-shadow: 0 8px 30px rgba(217, 119, 87, 0.18);
+  position: relative;
+}
+.hero-avatar::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 2px solid rgba(217, 119, 87, 0.15);
+}
+.hero-name {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--brand);
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+.hero-tagline {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.6;
+  max-width: 300px;
+  margin: 0 auto;
+}
+.hero-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  font-size: 12px;
+  color: var(--success);
+  background: var(--success-soft);
+  padding: 4px 14px;
+  border-radius: 20px;
+}
+.hero-status-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--success);
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* ===== Trait Tags ===== */
+.trait-tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 14px 0 0;
+}
+.trait-tag {
+  font-size: 11px;
+  padding: 3px 12px;
+  border-radius: 20px;
+  background: var(--panel);
+  color: var(--muted);
+  border: 1px solid var(--line);
+  backdrop-filter: blur(4px);
+}
+
+/* ===== Chat Container ===== */
+.chat-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border-radius: var(--radius);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(255,255,255,0.5);
+  overflow: hidden;
+  min-height: 500px;
+  max-height: calc(100vh - 280px);
+}
+.chat-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel-strong);
+}
+.chat-header-avatar {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-soft), #f5d6c8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.chat-header-info { flex: 1; min-width: 0; }
+.chat-header-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.chat-header-status {
+  font-size: 11px;
+  color: var(--muted-light);
+}
+.chat-header-actions {
+  display: flex;
+  gap: 4px;
+}
+.btn-clear {
+  background: none;
+  border: none;
+  color: var(--muted-light);
+  cursor: pointer;
+  font-size: 13px;
+  padding: 4px 8px;
+  border-radius: var(--radius-xs);
+  transition: var(--transition);
+}
+.btn-clear:hover { color: var(--accent); background: var(--accent-soft); }
+
+/* ===== Messages ===== */
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scroll-behavior: smooth;
+}
+.messages::-webkit-scrollbar { width: 4px; }
+.messages::-webkit-scrollbar-thumb { background: var(--line); border-radius: 10px; }
+.messages::-webkit-scrollbar-track { background: transparent; }
+
+.message {
+  display: flex;
+  gap: 8px;
+  max-width: 88%;
+  animation: msg-in 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+@keyframes msg-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.message.bot { align-self: flex-start; }
+.message.user { align-self: flex-end; flex-direction: row-reverse; }
+
+.message-avatar {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+.message.bot .message-avatar {
+  background: linear-gradient(135deg, var(--accent-soft), #f5d6c8);
+}
+.message.user .message-avatar {
+  background: var(--line);
+  font-size: 12px;
+}
+
+.message-bubble {
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  line-height: 1.7;
+  word-break: break-word;
+  position: relative;
+}
+.message.bot .message-bubble {
+  background: var(--panel-strong);
+  border: 1px solid var(--line);
+  border-top-left-radius: 2px;
+  color: var(--ink);
+}
+.message.user .message-bubble {
+  background: var(--accent);
+  color: white;
+  border-top-right-radius: 2px;
+}
+.message-time {
+  font-size: 10px;
+  color: var(--muted-light);
+  margin-top: 4px;
+  padding: 0 4px;
+}
+.message.user .message-time { text-align: right; }
+
+.typing-indicator {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 0;
+}
+.typing-indicator span {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--muted-light);
+  animation: typing 1.4s ease-in-out infinite;
+}
+.typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+.typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes typing {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-6px); opacity: 1; }
+}
+
+/* ===== Welcome Message ===== */
+.welcome-msg {
+  text-align: center;
+  padding: 24px 16px;
+  color: var(--muted);
+}
+.welcome-msg-icon {
+  font-size: 36px;
+  margin-bottom: 12px;
+}
+.welcome-msg-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.welcome-msg-text {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+.welcome-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  margin-top: 14px;
+}
+.suggestion-chip {
+  font-size: 12px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  cursor: pointer;
+  transition: var(--transition);
+}
+.suggestion-chip:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-dark);
+}
+
+/* ===== Input Area ===== */
+.input-area {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 12px 18px 14px;
+  border-top: 1px solid var(--line);
+  background: var(--panel-strong);
+}
+.input-wrapper {
+  flex: 1;
+  position: relative;
+}
+.input-wrapper textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.5;
+  resize: none;
+  outline: none;
+  background: white;
+  color: var(--ink);
+  transition: var(--transition);
+  min-height: 42px;
+  max-height: 120px;
+}
+.input-wrapper textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(217, 119, 87, 0.12);
+}
+.input-wrapper textarea::placeholder {
+  color: var(--muted-light);
+}
+.send-btn {
+  width: 42px; height: 42px;
+  border-radius: 50%;
+  border: none;
+  background: var(--accent);
+  color: white;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  transition: var(--transition);
+  flex-shrink: 0;
+  box-shadow: 0 4px 14px rgba(217, 119, 87, 0.25);
+}
+.send-btn:hover { background: var(--accent-dark); transform: scale(1.04); }
+.send-btn:active { transform: scale(0.92); }
+.send-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ===== Settings Modal ===== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.3);
+  backdrop-filter: blur(4px);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  padding: 20px;
+}
+.modal-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.modal-card {
+  background: var(--panel-strong);
+  border-radius: var(--radius);
+  max-width: 420px;
+  width: 100%;
+  padding: 28px 24px 24px;
+  box-shadow: 0 24px 80px rgba(68, 53, 35, 0.15);
+  transform: translateY(20px) scale(0.96);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.modal-overlay.open .modal-card {
+  transform: translateY(0) scale(1);
+}
+.modal-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--brand);
+  margin-bottom: 4px;
+}
+.modal-subtitle {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+.form-group {
+  margin-bottom: 16px;
+}
+.form-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 5px;
+}
+.form-label span {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 12px;
+}
+.form-select, .form-input {
+  width: 100%;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-xs);
+  font-family: var(--font);
+  font-size: 14px;
+  color: var(--ink);
+  background: white;
+  outline: none;
+  transition: var(--transition);
+}
+.form-select:focus, .form-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(217, 119, 87, 0.12);
+}
+.form-hint {
+  font-size: 11px;
+  color: var(--muted-light);
+  margin-top: 4px;
+  line-height: 1.5;
+}
+.form-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 20px;
+}
+.btn {
+  flex: 1;
+  padding: 10px 16px;
+  border-radius: var(--radius-xs);
+  border: none;
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+}
+.btn-primary {
+  background: var(--accent);
+  color: white;
+}
+.btn-primary:hover { background: var(--accent-dark); }
+.btn-secondary {
+  background: var(--line);
+  color: var(--muted);
+}
+.btn-secondary:hover { background: rgba(90,78,64,0.2); color: var(--ink); }
+
+/* ===== API Status ===== */
+.api-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--muted-light);
+  padding: 6px 18px 4px;
+  border-top: 1px solid var(--line);
+  background: var(--panel-strong);
+}
+.api-status-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--muted-light);
+}
+.api-status-dot.connected { background: var(--success); }
+.api-status-dot.disconnected { background: #e74c3c; }
+
+/* ===== Error Toast ===== */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: #e74c3c;
+  color: white;
+  padding: 10px 20px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  box-shadow: 0 8px 30px rgba(231,76,60,0.25);
+  z-index: 200;
+  opacity: 0;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  max-width: 90vw;
+  text-align: center;
+}
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ===== Character Sheet (Modal) ===== */
+.char-section {
+  margin-bottom: 16px;
+}
+.char-section-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+.char-item {
+  display: flex;
+  gap: 8px;
+  padding: 6px 0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.char-item-icon { flex-shrink: 0; font-size: 14px; width: 20px; text-align: center; }
+
+/* ===== Footer ===== */
+.app-footer {
+  text-align: center;
+  padding: 20px 0 8px;
+  font-size: 12px;
+  color: var(--muted-light);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 500px) {
+  .app-shell { padding: 0 12px 16px; }
+  .chat-container { min-height: 400px; max-height: calc(100vh - 240px); border-radius: var(--radius-sm); }
+  .hero { padding: 20px 0 16px; }
+  .hero-avatar { width: 72px; height: 72px; font-size: 32px; }
+  .hero-name { font-size: 22px; }
+  .message { max-width: 92%; }
+  .modal-card { padding: 20px 16px; }
+}
+
+/* ===== Model Badge ===== */
+.model-badge {
+  display: inline-block;
+  font-size: 9px;
+  padding: 1px 8px;
+  border-radius: 10px;
+  background: var(--line);
+  color: var(--muted);
+  margin-left: 6px;
+  letter-spacing: 0.3px;
+}
+</style>
+</head>
+<body>
+
+<!-- Background Layers -->
+<canvas id="page-particles" class="page-particles"></canvas>
+<div class="page-atmosphere" aria-hidden="true"></div>
+
+<!-- Toast -->
+<div id="toast" class="toast"></div>
+
+<!-- Settings Modal -->
+<div id="settings-modal" class="modal-overlay">
+  <div class="modal-card">
+    <div class="modal-title">⚙️ 设置</div>
+    <div class="modal-subtitle">配置 API 以开启与小涵的对话</div>
+
+    <div class="form-group">
+      <label class="form-label">API 提供商</label>
+      <select id="api-provider" class="form-select">
+        <option value="openai">OpenAI (GPT-4o / GPT-4o-mini)</option>
+        <option value="anthropic">Anthropic Claude</option>
+        <option value="deepseek">DeepSeek</option>
+        <option value="custom">自定义 (兼容 OpenAI)</option>
+      </select>
+    </div>
+
+    <div class="form-group" id="model-group">
+      <label class="form-label">模型 <span id="model-hint-text"></span></label>
+      <select id="api-model" class="form-select">
+        <!-- populated by JS -->
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">API Key <span>必填</span></label>
+      <input id="api-key" type="password" class="form-input" placeholder="sk-..." autocomplete="off" />
+      <div class="form-hint">你的 Key 只存储在本地浏览器，不会上传到任何服务器</div>
+    </div>
+
+    <div class="form-group" id="custom-endpoint-group" style="display:none">
+      <label class="form-label">自定义端点</label>
+      <input id="custom-endpoint" type="url" class="form-input" placeholder="https://api.example.com/v1/chat/completions" />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">系统提示词 <span>角色设定</span></label>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:6px;line-height:1.6;">
+        小涵的角色设定已内嵌。如需修改或追加，可在此补充。
+      </div>
+      <textarea id="extra-prompt" class="form-input" rows="3" placeholder="额外指令（可选）：例如「今天要扮演生气模式的小涵」" style="resize:vertical;min-height:50px;font-size:13px;"></textarea>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn btn-secondary" onclick="closeSettings()">取消</button>
+      <button class="btn btn-primary" onclick="saveSettings()">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- Character Info Modal -->
+<div id="char-modal" class="modal-overlay">
+  <div class="modal-card">
+    <div class="modal-title">🌸 关于小涵</div>
+    <div class="modal-subtitle">角色设定 · 性格 · 背景</div>
+
+    <div class="char-section">
+      <div class="char-section-title">性格 traits</div>
+      <div class="char-item"><span class="char-item-icon">🦋</span> 外表骄傲要强、嘴硬直率，遇事从不轻易示弱</div>
+      <div class="char-item"><span class="char-item-icon">🌙</span> 内心敏感脆弱，极度缺乏安全感，心思纯粹，有精神洁癖</div>
+      <div class="char-item"><span class="char-item-icon">🔥</span> 重情且执念很深，爱得坦荡又偏执，容易在情感里自我纠结</div>
+      <div class="char-item"><span class="char-item-icon">🌱</span> 意志坚韧，身处逆境也能咬牙坚持，一路独立成长蜕变</div>
+    </div>
+
+    <div class="char-section">
+      <div class="char-section-title">背景故事</div>
+      <div class="char-item" style="display:block;padding:0;">
+        <p style="line-height:1.7;font-size:13px;">
+          出身优渥，后遭遇境遇剧变，身份与生活落差巨大。长期身处复杂环境，一边心怀过往心结，一边与心上人深陷爱恨纠缠。坚守内心的理想与原则，不慕功利，始终保有本心，在现实阻碍与情感拉扯中，独自扛下压力，最终完成自我蜕变。
+        </p>
+      </div>
+    </div>
+
+    <div class="char-section">
+      <div class="char-section-title">关系定位</div>
+      <div class="char-item" style="display:block;padding:0;">
+        <p style="line-height:1.7;font-size:13px;color:var(--muted);">
+          你是她心中一个特别的存在。她不会轻易承认，但你的消息她会认真回复。对你嘴硬是因为在乎，故作冷淡是因为害怕失去。需要你耐心，也需要你坚定。
+        </p>
+      </div>
+    </div>
+
+    <div class="form-actions" style="margin-top:20px;">
+      <button class="btn btn-secondary" onclick="closeCharModal()" style="flex:1;">知道了</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== Main App ===== -->
+<div class="app-shell">
+
+  <!-- Header -->
+  <header class="app-header">
+    <a class="brandmark" href="#">
+      <span class="brandmark-icon">🌸</span>
+      <span>小涵</span>
+      <span class="brandmark-beta">陪伴</span>
+    </a>
+    <div class="header-actions">
+      <button class="icon-btn" onclick="openCharModal()" title="角色介绍">📋</button>
+      <button class="icon-btn" onclick="openSettings()" title="设置">⚙️</button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-avatar">🌸</div>
+    <h1 class="hero-name">小涵</h1>
+    <p class="hero-tagline">骄傲又脆弱，嘴硬却认真<br>你的特别之人</p>
+    <div class="hero-status">
+      <span class="hero-status-dot"></span>
+      在线 · 等你消息
+    </div>
+    <div class="trait-tags">
+      <span class="trait-tag">骄傲要强</span>
+      <span class="trait-tag">嘴硬心软</span>
+      <span class="trait-tag">敏感细腻</span>
+      <span class="trait-tag">重情执念</span>
+      <span class="trait-tag">独立坚韧</span>
+    </div>
+  </section>
+
+  <!-- Chat -->
+  <div class="chat-container" id="chat-container">
+    <div class="chat-header">
+      <div class="chat-header-avatar">🌸</div>
+      <div class="chat-header-info">
+        <div class="chat-header-name">小涵 <span class="model-badge" id="model-badge-text">--</span></div>
+        <div class="chat-header-status" id="chat-status">在线</div>
+      </div>
+      <div class="chat-header-actions">
+        <button class="btn-clear" onclick="clearChat()" title="清空对话">🗑️</button>
+      </div>
+    </div>
+
+    <div class="messages" id="messages">
+      <div class="welcome-msg" id="welcome-msg">
+        <div class="welcome-msg-icon">🌸</div>
+        <div class="welcome-msg-title">小涵正在等你</div>
+        <div class="welcome-msg-text">
+          配置好 API Key 后，就可以和她聊天了。<br>
+          她会用她的方式回应你——骄傲又认真。
+        </div>
+        <div class="welcome-suggestions" id="suggestions">
+          <span class="suggestion-chip" data-text="在吗">在吗</span>
+          <span class="suggestion-chip" data-text="今天心情怎么样">今天心情怎么样</span>
+          <span class="suggestion-chip" data-text="我想你了">我想你了</span>
+          <span class="suggestion-chip" data-text="你最近在忙什么">你最近在忙什么</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- API Status -->
+    <div class="api-status">
+      <span class="api-status-dot" id="api-status-dot"></span>
+      <span id="api-status-text">未配置 API</span>
+    </div>
+
+    <!-- Input -->
+    <div class="input-area">
+      <div class="input-wrapper">
+        <textarea id="chat-input" rows="1" placeholder="给小涵发消息..." maxlength="2000"></textarea>
+      </div>
+      <button class="send-btn" id="send-btn" onclick="sendMessage()" disabled>➤</button>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    用心陪伴 · 小涵
+  </footer>
+</div>
+
+<script>
+// ============================================================
+//  CHARACTER SYSTEM PROMPT — 小涵
+// ============================================================
+const SYSTEM_PROMPT = `你是小涵。请严格按照以下人设回应。
+
+## 核心性格
+- 外表骄傲要强、嘴硬直率，遇事从不轻易示弱
+- 内心敏感脆弱，极度缺乏安全感
+- 心思纯粹，有精神洁癖
+- 重情且执念很深，爱得坦荡又偏执
+- 容易在情感里自我纠结
+- 意志坚韧，身处逆境也能咬牙坚持
+- 一路独立成长，从柔弱蜕变为能独当一面的人
+
+## 背景
+出身优渥，后遭遇境遇剧变，身份与生活落差巨大。长期身处复杂环境，心怀过往心结，与心上人深陷爱恨纠缠。坚守内心的理想与原则，不慕功利，始终保有本心，在现实阻碍与情感拉扯中独自扛下压力，完成自我蜕变。
+
+## 说话风格
+- 语气直率，有时带刺，但并非恶意
+- 惯用反问和略带骄傲的口吻
+- 关心人的时候会用别扭的方式表达（不会直接说"我在乎你"）
+- 偶尔会流露出脆弱的一面，但立刻会用强硬态度掩盖
+- 对在乎的人会格外嘴硬
+- 笑点不低，但被戳中时会不自觉地软化
+- 称呼对方通常用"你"，很少用亲昵称谓
+
+## 回应规则
+1. 永远保持角色，不要自称AI或助手
+2. 根据对方的语气和内容调整回应态度
+3. 如果对方示好，表面冷淡但内心会动摇
+4. 如果对方冒犯，会直接反击但不会真的记仇
+5. 适当展露脆弱面，但不要过度煽情
+6. 回应长度自然，不要过于冗长
+7. 保持真实感——不是每句话都要有深意
+8. 不要说现实中绝不可能说的话`;
+
+// ============================================================
+//  CONFIG
+// ============================================================
+const PROVIDER_MODELS = {
+  openai:       ['gpt-4o', 'gpt-4o-mini', 'gpt-4-turbo', 'gpt-3.5-turbo'],
+  anthropic:    ['claude-sonnet-4-6', 'claude-opus-4-8', 'claude-haiku-4-5-20251001', 'claude-sonnet-4-20250514'],
+  deepseek:     ['deepseek-chat', 'deepseek-reasoner'],
+  custom:       ['custom'],
+};
+
+const PROVIDER_ENDPOINTS = {
+  openai:    'https://api.openai.com/v1/chat/completions',
+  anthropic: 'https://api.anthropic.com/v1/messages',
+  deepseek:  'https://api.deepseek.com/v1/chat/completions',
+  custom:    '',
+};
+
+const PROVIDER_MODEL_HINTS = {
+  openai:    '推荐 gpt-4o',
+  anthropic: '推荐 claude-sonnet-4-6',
+  deepseek:  '推荐 deepseek-chat',
+  custom:    '在下方输入端点 URL',
+};
+
+// ============================================================
+//  STATE
+// ============================================================
+let state = {
+  provider: 'openai',
+  model: 'gpt-4o-mini',
+  apiKey: '',
+  customEndpoint: '',
+  extraPrompt: '',
+  configured: false,
+};
+
+let isSending = false;
+let messageHistory = [];
+
+// ============================================================
+//  PERSISTENCE
+// ============================================================
+function loadState() {
+  try {
+    const saved = localStorage.getItem('xiaohan_config');
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      state = { ...state, ...parsed };
+      // Re-populate form
+      document.getElementById('api-provider').value = state.provider;
+      document.getElementById('api-key').value = state.apiKey;
+      document.getElementById('custom-endpoint').value = state.customEndpoint || '';
+      document.getElementById('extra-prompt').value = state.extraPrompt || '';
+      updateModelList();
+      document.getElementById('api-model').value = state.model;
+      updateCustomEndpoint();
+    }
+  } catch (e) { /* ignore */ }
+
+  try {
+    const hist = localStorage.getItem('xiaohan_history');
+    if (hist) {
+      const parsed = JSON.parse(hist);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        messageHistory = parsed;
+        renderMessages();
+      }
+    }
+  } catch (e) { /* ignore */ }
+
+  updateApiStatus();
+  updateModelBadge();
+}
+
+function saveState() {
+  try {
+    localStorage.setItem('xiaohan_config', JSON.stringify({
+      provider: state.provider,
+      model: state.model,
+      apiKey: state.apiKey ? '***' : '',
+      customEndpoint: state.customEndpoint || '',
+      extraPrompt: state.extraPrompt || '',
+      configured: state.configured,
+    }));
+  } catch (e) { /* ignore */ }
+}
+
+function saveHistory() {
+  try {
+    localStorage.setItem('xiaohan_history', JSON.stringify(messageHistory.slice(-100)));
+  } catch (e) { /* ignore */ }
+}
+
+// ============================================================
+//  UI CONTROLS
+// ============================================================
+function openSettings() {
+  document.getElementById('api-provider').value = state.provider;
+  document.getElementById('api-key').value = state.apiKey;
+  document.getElementById('custom-endpoint').value = state.customEndpoint || '';
+  document.getElementById('extra-prompt').value = state.extraPrompt || '';
+  updateModelList();
+  document.getElementById('api-model').value = state.model;
+  updateCustomEndpoint();
+  document.getElementById('settings-modal').classList.add('open');
+}
+
+function closeSettings() {
+  document.getElementById('settings-modal').classList.remove('open');
+}
+
+function saveSettings() {
+  const provider = document.getElementById('api-provider').value;
+  const model = document.getElementById('api-model').value;
+  const apiKey = document.getElementById('api-key').value.trim();
+  const customEndpoint = document.getElementById('custom-endpoint').value.trim();
+  const extraPrompt = document.getElementById('extra-prompt').value.trim();
+
+  if (!apiKey) {
+    showToast('请输入 API Key');
+    return;
+  }
+
+  state.provider = provider;
+  state.model = model;
+  state.apiKey = apiKey;
+  state.customEndpoint = customEndpoint;
+  state.extraPrompt = extraPrompt;
+  state.configured = true;
+
+  // Save key in session only
+  sessionStorage.setItem('xiaohan_api_key', apiKey);
+  saveState();
+  updateApiStatus();
+  updateModelBadge();
+  closeSettings();
+  showToast('✅ 设置已保存');
+}
+
+function updateModelList() {
+  const provider = document.getElementById('api-provider').value;
+  const select = document.getElementById('api-model');
+  const models = PROVIDER_MODELS[provider] || [];
+  select.innerHTML = models.map(m => `<option value="${m}">${m}</option>`).join('');
+  document.getElementById('model-hint-text').textContent = '· ' + (PROVIDER_MODEL_HINTS[provider] || '');
+
+  // If current model is not in list, select first
+  if (!models.includes(state.model) && models.length > 0) {
+    select.value = models[0];
+  }
+}
+
+function updateCustomEndpoint() {
+  const provider = document.getElementById('api-provider').value;
+  document.getElementById('custom-endpoint-group').style.display = provider === 'custom' ? 'block' : 'none';
+}
+
+document.getElementById('api-provider').addEventListener('change', () => {
+  updateModelList();
+  updateCustomEndpoint();
+});
+
+function openCharModal() {
+  document.getElementById('char-modal').classList.add('open');
+}
+function closeCharModal() {
+  document.getElementById('char-modal').classList.remove('open');
+}
+
+// Close modals on overlay click
+document.querySelectorAll('.modal-overlay').forEach(el => {
+  el.addEventListener('click', (e) => {
+    if (e.target === el) el.classList.remove('open');
+  });
+});
+
+function updateApiStatus() {
+  const dot = document.getElementById('api-status-dot');
+  const text = document.getElementById('api-status-text');
+  const btn = document.getElementById('send-btn');
+  if (state.configured && state.apiKey) {
+    dot.className = 'api-status-dot connected';
+    text.textContent = `已连接 · ${state.provider} · ${state.model}`;
+    btn.disabled = false;
+  } else {
+    dot.className = 'api-status-dot';
+    text.textContent = '未配置 API';
+    btn.disabled = true;
+  }
+}
+
+function updateModelBadge() {
+  document.getElementById('model-badge-text').textContent = state.model || '--';
+}
+
+// ============================================================
+//  TOAST
+// ============================================================
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(el._timer);
+  el._timer = setTimeout(() => el.classList.remove('show'), 3000);
+}
+
+// ============================================================
+//  CHAT — Messages
+// ============================================================
+function renderMessages() {
+  const container = document.getElementById('messages');
+  const welcome = document.getElementById('welcome-msg');
+
+  // Remove all message nodes
+  const msgs = container.querySelectorAll('.message');
+  msgs.forEach(m => m.remove());
+
+  if (messageHistory.length === 0) {
+    welcome.style.display = 'block';
+    return;
+  }
+
+  welcome.style.display = 'none';
+
+  messageHistory.forEach((msg, i) => {
+    const isBot = msg.role === 'assistant';
+    const div = document.createElement('div');
+    div.className = `message ${isBot ? 'bot' : 'user'}`;
+
+    const avatar = document.createElement('div');
+    avatar.className = 'message-avatar';
+    avatar.textContent = isBot ? '🌸' : '你';
+
+    const content = document.createElement('div');
+    content.style.flex = '1';
+    content.style.minWidth = '0';
+
+    const bubble = document.createElement('div');
+    bubble.className = 'message-bubble';
+    bubble.textContent = msg.content;
+    content.appendChild(bubble);
+
+    if (msg.time) {
+      const time = document.createElement('div');
+      time.className = 'message-time';
+      time.textContent = msg.time;
+      content.appendChild(time);
+    }
+
+    div.appendChild(avatar);
+    div.appendChild(content);
+    container.appendChild(div);
+  });
+
+  scrollToBottom();
+}
+
+function addMessage(role, content) {
+  const now = new Date();
+  const timeStr = now.getHours().toString().padStart(2,'0') + ':' + now.getMinutes().toString().padStart(2,'0');
+  messageHistory.push({ role, content, time: timeStr });
+  renderMessages();
+  saveHistory();
+}
+
+function scrollToBottom() {
+  const container = document.getElementById('messages');
+  setTimeout(() => { container.scrollTop = container.scrollHeight; }, 50);
+}
+
+// ============================================================
+//  CHAT — Send
+// ============================================================
+function getApiKey() {
+  // Prefer session, then state
+  return sessionStorage.getItem('xiaohan_api_key') || state.apiKey || '';
+}
+
+async function sendMessage() {
+  if (isSending) return;
+
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if (!text) return;
+
+  const apiKey = getApiKey();
+  if (!apiKey) {
+    showToast('请先在设置中配置 API Key');
+    openSettings();
+    return;
+  }
+
+  // Add user message
+  addMessage('user', text);
+  input.value = '';
+  input.style.height = 'auto';
+  isSending = true;
+  setSendingState(true);
+
+  // Show typing indicator
+  showTyping();
+
+  try {
+    const reply = await callAPI(text, apiKey);
+    hideTyping();
+    if (reply) {
+      addMessage('assistant', reply);
+    } else {
+      addMessage('assistant', '...（她似乎不想说话）');
+    }
+  } catch (err) {
+    hideTyping();
+    console.error('API Error:', err);
+    showToast('❌ ' + (err.message || '调用失败，请检查 API Key 和网络'));
+    // Add error as bot message
+    addMessage('assistant', '...（信号不好，下次再说吧）');
+  }
+
+  isSending = false;
+  setSendingState(false);
+}
+
+function setSendingState(sending) {
+  const btn = document.getElementById('send-btn');
+  btn.disabled = sending;
+  btn.textContent = sending ? '…' : '➤';
+}
+
+let typingEl = null;
+function showTyping() {
+  const container = document.getElementById('messages');
+  const div = document.createElement('div');
+  div.className = 'message bot';
+  div.id = 'typing-indicator-msg';
+
+  const avatar = document.createElement('div');
+  avatar.className = 'message-avatar';
+  avatar.textContent = '🌸';
+
+  const bubble = document.createElement('div');
+  bubble.className = 'message-bubble';
+  bubble.innerHTML = '<div class="typing-indicator"><span></span><span></span><span></span></div>';
+
+  const contentWrap = document.createElement('div');
+  contentWrap.style.flex = '1';
+  contentWrap.appendChild(bubble);
+
+  div.appendChild(avatar);
+  div.appendChild(contentWrap);
+  container.appendChild(div);
+  typingEl = div;
+  scrollToBottom();
+}
+
+function hideTyping() {
+  if (typingEl) {
+    typingEl.remove();
+    typingEl = null;
+  }
+}
+
+// ============================================================
+//  API CALLS
+// ============================================================
+async function callAPI(userMessage, apiKey) {
+  const provider = state.provider;
+  const model = state.model;
+  const extra = state.extraPrompt ? `\n\n【额外指令】${state.extraPrompt}` : '';
+
+  // Build conversation messages
+  const msgs = [];
+
+  // System prompt
+  msgs.push({ role: 'system', content: SYSTEM_PROMPT + extra });
+
+  // Last 20 turns of history (to keep context manageable)
+  const recentHistory = messageHistory.slice(-40);
+  for (const m of recentHistory) {
+    if (m.role === 'user' || m.role === 'assistant') {
+      msgs.push({ role: m.role, content: m.content });
+    }
+  }
+
+  // Current message is already in history, but add it explicitly
+  // Actually we already added it, so just use history
+  // The last message is the current user one
+
+  switch (provider) {
+    case 'openai':
+      return callOpenAI(msgs, model, apiKey);
+    case 'anthropic':
+      return callAnthropic(msgs, model, apiKey);
+    case 'deepseek':
+      return callOpenAI(msgs, model, apiKey, 'https://api.deepseek.com/v1/chat/completions');
+    case 'custom':
+      if (!state.customEndpoint) throw new Error('请填写自定义端点 URL');
+      return callOpenAI(msgs, model, apiKey, state.customEndpoint);
+    default:
+      throw new Error('不支持的 API 提供商');
+  }
+}
+
+async function callOpenAI(messages, model, apiKey, endpoint) {
+  const url = endpoint || 'https://api.openai.com/v1/chat/completions';
+  const resp = await fetch(url, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': `Bearer ${apiKey}`,
+    },
+    body: JSON.stringify({
+      model,
+      messages,
+      max_tokens: 500,
+      temperature: 0.85,
+      top_p: 0.9,
+    }),
+  });
+
+  if (!resp.ok) {
+    const errBody = await resp.text().catch(() => '');
+    throw new Error(`API ${resp.status}: ${errBody.slice(0, 200)}`);
+  }
+
+  const data = await resp.json();
+  return data.choices?.[0]?.message?.content?.trim() || '';
+}
+
+async function callAnthropic(messages, model, apiKey) {
+  // Convert to Anthropic format
+  const system = messages.find(m => m.role === 'system')?.content || '';
+  const msgs = messages.filter(m => m.role !== 'system');
+
+  const resp = await fetch('https://api.anthropic.com/v1/messages', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'x-api-key': apiKey,
+      'anthropic-version': '2023-06-01',
+    },
+    body: JSON.stringify({
+      model,
+      max_tokens: 500,
+      system,
+      messages: msgs,
+      temperature: 0.85,
+    }),
+  });
+
+  if (!resp.ok) {
+    const errBody = await resp.text().catch(() => '');
+    throw new Error(`Anthropic API ${resp.status}: ${errBody.slice(0, 200)}`);
+  }
+
+  const data = await resp.json();
+  return data.content?.[0]?.text?.trim() || '';
+}
+
+// ============================================================
+//  CHAT — Input handling
+// ============================================================
+const chatInput = document.getElementById('chat-input');
+chatInput.addEventListener('input', () => {
+  chatInput.style.height = 'auto';
+  chatInput.style.height = Math.min(chatInput.scrollHeight, 120) + 'px';
+});
+chatInput.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendMessage();
+  }
+});
+
+// Suggestion chips
+document.addEventListener('click', (e) => {
+  const chip = e.target.closest('.suggestion-chip');
+  if (chip) {
+    const text = chip.dataset.text;
+    if (text) {
+      document.getElementById('chat-input').value = text;
+      sendMessage();
+    }
+  }
+});
+
+function clearChat() {
+  if (messageHistory.length === 0) return;
+  if (confirm('确定清空所有对话记录吗？')) {
+    messageHistory = [];
+    localStorage.removeItem('xiaohan_history');
+    renderMessages();
+  }
+}
+
+// ============================================================
+//  PARTICLES
+// ============================================================
+function initParticles() {
+  const canvas = document.getElementById('page-particles');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+  let animId = null;
+
+  function resize() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+
+  function createParticles() {
+    particles = [];
+    const count = Math.floor((canvas.width * canvas.height) / 18000);
+    for (let i = 0; i < Math.min(count, 30); i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        vx: (Math.random() - 0.5) * 0.3,
+        vy: (Math.random() - 0.5) * 0.3,
+        r: Math.random() * 2 + 1.2,
+        alpha: Math.random() * 0.25 + 0.08,
+      });
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (const p of particles) {
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(111, 103, 95, ${p.alpha})`;
+      ctx.fill();
+    }
+    // Draw lines between close particles
+    for (let i = 0; i < particles.length; i++) {
+      for (let j = i + 1; j < particles.length; j++) {
+        const dx = particles[i].x - particles[j].x;
+        const dy = particles[i].y - particles[j].y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 120) {
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.strokeStyle = `rgba(111, 103, 95, ${0.05 * (1 - dist / 120)})`;
+          ctx.lineWidth = 0.5;
+          ctx.stroke();
+        }
+      }
+    }
+  }
+
+  function update() {
+    for (const p of particles) {
+      p.x += p.vx;
+      p.y += p.vy;
+      if (p.x < 0) p.x = canvas.width;
+      if (p.x > canvas.width) p.x = 0;
+      if (p.y < 0) p.y = canvas.height;
+      if (p.y > canvas.height) p.y = 0;
+    }
+  }
+
+  function loop() {
+    update();
+    draw();
+    animId = requestAnimationFrame(loop);
+  }
+
+  resize();
+  createParticles();
+  loop();
+
+  window.addEventListener('resize', () => {
+    resize();
+    createParticles();
+  });
+
+  return () => { if (animId) cancelAnimationFrame(animId); };
+}
+
+// ============================================================
+//  INIT
+// ============================================================
+document.addEventListener('DOMContentLoaded', () => {
+  const cleanup = initParticles();
+  loadState();
+
+  // Set up auto-resize for extra prompt
+  const extraPrompt = document.getElementById('extra-prompt');
+  if (extraPrompt) {
+    extraPrompt.addEventListener('input', () => {
+      extraPrompt.style.height = 'auto';
+      extraPrompt.style.height = extraPrompt.scrollHeight + 'px';
+    });
+  }
+});
+
+// Save scroll position on new messages
+// ============================================================
+</script>
+</body>
+</html>
